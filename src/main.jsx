@@ -1,4 +1,4 @@
-﻿import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Github, Linkedin, Instagram, Download, ArrowUpRight, ArrowDown, MapPin, Globe, Menu, X, ArrowUp, Phone, Mail, Database, Laptop as LaptopIcon, Gamepad2} from 'lucide-react'
 import siHtml5 from 'simple-icons/icons/html5.svg'
@@ -93,17 +93,11 @@ function Project({project:[title,slug,img],t,index,select}){
 
 function ContactForm({t}){
   const [show,setShow]=useState(false)
-  function compose(e){
-    e.preventDefault()
-    const data=new FormData(e.currentTarget)
-    const body=data.get('message')+'\n\n'+data.get('name')+'\n'+data.get('email')
-    window.location.href='mailto:'+email+'?subject='+encodeURIComponent('Portfolio — '+data.get('name'))+'&body='+encodeURIComponent(body)
-  }
   return <>
     <button className="compose" aria-controls="message" aria-expanded={show} onClick={()=>setShow(!show)}>
       {show?<><X/>{t.close}</>:<><Mail/>{t.write}</>}
     </button>
-    <form id="message" hidden={!show} onSubmit={compose}>
+    <form id="message" hidden={!show} action={"https://formsubmit.co/"+email} method="post">
       <label>{t.name}<input name="name" autoComplete="name" required maxLength={80}/></label>
       <label>Email<input type="email" name="email" autoComplete="email" required/></label>
       <label>{t.message}<textarea name="message" rows={5} required maxLength={1200}/></label>
@@ -191,13 +185,18 @@ function App(){
             <Socials/>
           </div>
           <div className="portrait"><div className="orbit"><div className="portrait-frame">
-            <svg viewBox="274 0 900 1024" role="img" aria-label="Abdoullah Bahny">
+            <svg viewBox="230 -30 990 1024" role="img" aria-label="Abdoullah Bahny">
               <defs>
-                <clipPath id="silhouette">
-                  <path d="M291 1024 Q290 988 296 958 Q284 932 291 902 L305 802 Q315 755 354 735 Q409 692 536 613 Q540 604 549 596 L581 549 L592 545 Q596 527 609 525 Q620 514 601 430 Q577 438 550 379 Q520 323 564 329 L549 308 L535 277 L550 239 Q540 180 582 148 L617 121 Q639 80 693 82 L731 68 L769 78 L822 100 Q873 118 889 166 Q924 198 914 260 L895 280 L874 297 L873 330 Q925 318 899 367 L884 417 Q881 429 871 430 Q862 484 828 519 L814 585 L851 650 Q909 689 985 725 Q1025 736 1040 820 L1078 1024Z"/>
-                </clipPath>
+                <radialGradient id="hairFade">
+                  <stop offset="70%" stopColor="white"/>
+                  <stop offset="100%" stopColor="black"/>
+                </radialGradient>
+                <mask id="portraitMask" maskUnits="userSpaceOnUse" x="230" y="0" width="990" height="1024">
+                  <ellipse cx="725" cy="256" rx="305" ry="283" fill="url(#hairFade)"/>
+                  <path fill="white" d="M291 1024 Q290 988 296 958 Q284 932 291 902 L305 802 Q315 755 354 735 Q409 692 536 613 L581 549 L609 525 Q620 514 601 430 L577 380 L865 380 L871 430 Q862 484 828 519 L814 585 L851 650 Q909 689 985 725 Q1025 736 1040 820 L1078 1024Z"/>
+                </mask>
               </defs>
-              <image href="./portrait.png" width="1536" height="1024" clipPath="url(#silhouette)"/>
+              <image href="./portrait.png" width="1536" height="1024" mask="url(#portraitMask)"/>
             </svg>
           </div></div></div>
         </div>

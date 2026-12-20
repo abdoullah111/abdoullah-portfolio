@@ -1,4 +1,4 @@
-﻿export const email = 'piktas1337@gmail.com'
+export const email = 'piktas1337@gmail.com'
 export const projects = [
   ['FloraDesk', 'floradesk-pepiniere', '160707'],
   ['Mizan · Al Andalous', 'al-andalous-backoffice', '160615'],
@@ -6,8 +6,8 @@ export const projects = [
 ]
 export const copy = {
   en: {win:'Congratulations!', laptop:'3D laptop preview',
-    theme:['Switch to dark','Switch to sand','Switch to ocean'],
-    reveal:'Reveal project', close:'Close', write:'Write a message', name:'Name', message:'Message', compose:'Open email app',
+    theme:['Switch to dark','Switch to Hack','Switch to ocean'],
+    reveal:'Reveal project', close:'Close', write:'Write a message', name:'Name', message:'Message', compose:'Send via FormSubmit',
     nav: ['Home','About','Education','Skills','Projects','Contact'], language:'Language',
     role:'Full-Stack Developer', city:'Agadir, Morocco', work:'View projects', cv:'Download CV',
     bio:'I’m Abdoullah, a developer based in Agadir. I build web apps that make everyday tasks easier, from checking nursery stock to tracking metal prices. At YouCode, I work on both sides of the screen, from the interface to the database.',
@@ -19,8 +19,8 @@ export const copy = {
     ]
   },
   fr: {win:'Félicitations !', laptop:'Voir le PC en 3D',
-    theme:['Passer au mode sombre','Passer au mode sable','Passer au mode océan'],
-    reveal:'Découvrir le projet', close:'Fermer', write:'Écrire un message', name:'Nom', message:'Message', compose:'Ouvrir la messagerie',
+    theme:['Passer au mode sombre','Passer au mode Hack','Passer au mode océan'],
+    reveal:'Découvrir le projet', close:'Fermer', write:'Écrire un message', name:'Nom', message:'Message', compose:'Envoyer via FormSubmit',
     nav:['Accueil','À propos','Formation','Compétences','Projets','Contact'], language:'Langue',
     role:'Développeur full-stack', city:'Agadir, Maroc', work:'Voir mes projets', cv:'Télécharger le CV',
     bio:'Je m’appelle Abdoullah et je suis développeur à Agadir. Je crée des applications pour simplifier des tâches quotidiennes, de la gestion d’une pépinière au suivi des cours des métaux. Chez YouCode, je travaille sur tout le parcours, de l’interface à la base de données.',
@@ -32,8 +32,8 @@ export const copy = {
     ]
   },
   es: {win:'¡Felicidades!', laptop:'Ver portátil en 3D',
-    theme:['Activar modo oscuro','Activar modo arena','Activar modo océano'],
-    reveal:'Ver proyecto', close:'Cerrar', write:'Escribir un mensaje', name:'Nombre', message:'Mensaje', compose:'Abrir el correo',
+    theme:['Activar modo oscuro','Activar modo Hack','Activar modo océano'],
+    reveal:'Ver proyecto', close:'Cerrar', write:'Escribir un mensaje', name:'Nombre', message:'Mensaje', compose:'Enviar con FormSubmit',
     nav:['Inicio','Sobre mí','Formación','Habilidades','Proyectos','Contacto'], language:'Idioma',
     role:'Desarrollador full-stack', city:'Agadir, Marruecos', work:'Ver proyectos', cv:'Descargar CV',
     bio:'Soy Abdoullah, desarrollador de Agadir. Creo aplicaciones para facilitar tareas cotidianas, desde gestionar un vivero hasta seguir el precio de los metales. En YouCode trabajo en todas las etapas, desde la interfaz hasta la base de datos.',

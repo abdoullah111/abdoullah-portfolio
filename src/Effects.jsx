@@ -1,5 +1,5 @@
-﻿import React,{useEffect,useState,useRef} from 'react'
-import {Sun,Moon,Waves,Terminal,X} from 'lucide-react'
+import React,{useEffect,useState,useRef} from 'react'
+import {Code2,Moon,Waves,Terminal,X} from 'lucide-react'
 
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -24,11 +24,11 @@ export function Typing({role}){
 
 export function Controls({ids,t,play}){
   const modal=useRef(null)
-  const modes=['dark','light','ocean']
-  const [mode,setMode]=useState(()=>modes.includes(localStorage.theme)?localStorage.theme:'dark')
+  const modes=['dark','hack','ocean']
+  const [mode,setMode]=useState(()=>localStorage.theme==='light'?'hack':modes.includes(localStorage.theme)?localStorage.theme:'dark')
   const [hack,setHack]=useState(false)
   const next=(modes.indexOf(mode)+1)%modes.length
-  const Icon=[Moon,Sun,Waves][next]
+  const Icon=[Moon,Code2,Waves][next]
   const [log,setLog]=useState([])
   const commands=['help',...ids,'game','clear','exit',...(hack?['hack']:[])]
   const help=commands.join(' · ')
