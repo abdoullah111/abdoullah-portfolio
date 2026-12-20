@@ -91,17 +91,50 @@ function Project({project:[title,slug,img],t,index,select}){
   </article>
 }
 
+const { VITE_EMAILJS_SERVICE_ID: service_id, VITE_EMAILJS_TEMPLATE_ID: template_id,
+  VITE_EMAILJS_PUBLIC_KEY: user_id } = import.meta.env
+const configured = Boolean(service_id && template_id && user_id)
+
 function ContactForm({t}){
   const [show,setShow]=useState(false)
+  const [status,setStatus]=useState('')
+  async function send(event){
+    event.preventDefault()
+    if(status==='sending')return
+    const form=event.currentTarget
+    const fields=new FormData(form)
+    const params=Object.fromEntries(['name','email','message'].map(key=>[key,fields.get(key).trim()]))
+    if(!params.name || !params.message)return setStatus('invalid')
+    if(!configured){
+      window.location.href='mailto:'+email+'?subject=Portfolio&body='+encodeURIComponent([params.message,params.name,params.email].join('\n'))
+      return
+    }
+    setStatus('sending')
+    try{
+      const response=await fetch('https://api.emailjs.com/api/v1.0/email/send',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({service_id,template_id,user_id,template_params:{...params,title:'Portfolio',time:new Date().toISOString()}}),
+        signal:AbortSignal.timeout(20000)
+      })
+      if(!response.ok || (await response.text()).trim()!=='OK')throw new Error()
+      form.reset()
+      setStatus('sent')
+    }catch{
+      setStatus('failed')
+    }
+  }
   return <>
     <button className="compose" aria-controls="message" aria-expanded={show} onClick={()=>setShow(!show)}>
       {show?<><X/>{t.close}</>:<><Mail/>{t.write}</>}
     </button>
-    <form id="message" hidden={!show} action={"https://formsubmit.co/"+email} method="post">
-      <label>{t.name}<input name="name" autoComplete="name" required maxLength={80}/></label>
-      <label>Email<input type="email" name="email" autoComplete="email" required/></label>
-      <label>{t.message}<textarea name="message" rows={5} required maxLength={1200}/></label>
-      <button className="compose">{t.compose}<ArrowUpRight/></button>
+    <form id="message" hidden={!show} method="post" onSubmit={send} onInput={()=>setStatus("")}>
+      <label>{t.name}<input name="name" disabled={status==="sending"} autoComplete="name" required maxLength={80}/></label>
+      <label>Email<input type="email" name="email" disabled={status==="sending"} autoComplete="email" required/></label>
+      <label>{t.message}<textarea name="message" disabled={status==="sending"} rows={5} required maxLength={1200}/></label>
+      <button className="compose" disabled={status==='sending'}>
+        {configured ? (status==='sending' ? t.sending : t.compose) : t.draft}<ArrowUpRight/>
+      </button>
+      <div role="status">{t[status]} {status==='failed' && <a href={'mailto:'+email}>{email}</a>}</div>
     </form>
   </>
 }
