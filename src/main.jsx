@@ -139,6 +139,35 @@ function ContactForm({t}){
   </>
 }
 
+function ScrollBio({text}){
+  const paragraph=React.useRef(null)
+  useEffect(()=>{
+    const el=paragraph.current
+    let frame=0
+    function paint(){
+      frame=0
+      const {top,height}=el.getBoundingClientRect()
+      const progress=(innerHeight*.88-top)/(innerHeight*.48+height*.6)
+      const count=Math.round(Math.min(1,Math.max(0,progress))*el.children.length)
+      Array.from(el.children).forEach((word,i)=>word.classList.toggle('read',i<count))
+    }
+    function schedule(){
+      if(!frame)frame=requestAnimationFrame(paint)
+    }
+    paint()
+    window.addEventListener('scroll',schedule,{passive:true})
+    window.addEventListener('resize',schedule)
+    return ()=>{
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll',schedule)
+      window.removeEventListener('resize',schedule)
+    }
+  },[text])
+  return <p className="bio" ref={paragraph}>
+    {text.split(/(\s+)/).map((word,i)=>i%2 ? word : <span key={i}>{word}</span>)}
+  </p>
+}
+
 function App(){
   const [lang,setLang] = useState(()=>Object.keys(copy).includes(localStorage.lang) ? localStorage.lang : 'en')
   const [open,setOpen] = useState(false)
@@ -240,7 +269,7 @@ function App(){
       </section>
       <section id="about" className="wrap">
         <h2>{t.nav[1]}</h2>
-        <p className="bio">{t.bio}</p>
+        <ScrollBio text={t.bio}/>
       </section>
       <Timeline t={t} l={l}/>
       <section id="skills" className="wrap"><h2>{t.nav[3]}</h2>

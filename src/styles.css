@@ -113,11 +113,12 @@ footer{font-size:14px}
 @keyframes exit{to{visibility:hidden}}
 @media(prefers-reduced-motion:no-preference){
   #home.visible .text{animation:enter .65s backwards}
-  #about.visible{animation:diagonal .85s ease-out}
+  .bio span{color:var(--muted,#aaaab2);transition:color .16s linear}
+  .bio span.read{color:var(--red)}
   #skills.visible{animation:iris .9s ease-out}
   #projects.visible{animation:focusIn .8s ease-out}
   #contact.visible{animation:rise .8s ease-out}
-  @keyframes diagonal{from{clip-path:polygon(0 0,0 0,-25% 100%,0 100%)}to{clip-path:polygon(0 0,125% 0,100% 100%,0 100%)}}
+
   @keyframes iris{from{clip-path:circle(0 at 50% 30%)}to{clip-path:circle(125% at 50% 30%)}}
   @keyframes focusIn{from{filter:blur(10px);scale:.89}to{filter:blur(0);scale:1}}
   @keyframes rise{from{clip-path:inset(100% 0 0);rotate:-2deg}to{clip-path:inset(0);rotate:0deg}}
