@@ -104,3 +104,20 @@ dialog [role=log]{max-height:25dvh;overflow:auto}
 .victory b{display:block;margin-top:12px}
 dialog.extra .victory+strong button{margin:auto;padding:12px 24px;background:var(--fill,#cf1425);color:var(--on-fill,#fff)}
 @keyframes cup{from{transform:scale(.4) rotate(-20deg)}65%{transform:scale(1.2) rotate(8deg)}}
+
+.chat-panel{
+  position:fixed;right:14px;bottom:82px;z-index:6;width:min(365px,calc(100vw - 28px));
+  max-height:min(625px,calc(100dvh - 100px));display:flex;flex-direction:column;
+  border:1px solid var(--line);border-radius:18px;background:var(--panel,#101012);
+  box-shadow:0 12px 45px #0008;overflow:hidden
+}
+.chat-panel strong,.chat-panel form{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;flex-shrink:0}
+.chat-panel button{background:transparent;color:inherit;padding:7px;border-radius:9px}
+.chat-list{overflow:auto;overscroll-behavior:contain;padding:0 12px}
+.chat-list p:empty{display:none}
+.chat-list p{padding:12px;line-height:1.5;overflow-wrap:anywhere}
+.chat-list button{width:100%;border:1px solid var(--line);text-align:left;margin:4px 0;padding:10px 12px}
+.chat-panel button:hover,.chat-panel button:focus-visible{color:var(--red);border-color:currentColor}
+.chat-panel form{margin:0;border:0;background:none}
+.chat-panel input{flex:1;min-width:0;padding:10px;border-radius:9px;color:inherit;background:transparent;border:1px solid var(--line)}
+.chat-panel form button{color:var(--red)}

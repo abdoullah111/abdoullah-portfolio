@@ -1,4 +1,4 @@
-﻿import React,{useState,useEffect,useRef} from 'react'
+import React,{useState,useEffect,useRef} from 'react'
 import {QRCodeSVG} from 'qrcode.react'
 import {X,MessageCircle,RotateCw,Send,Users,Trophy,GraduationCap,Code2} from 'lucide-react'
 import {email,projects} from './data'
@@ -122,7 +122,7 @@ export function answer(question,t,l,skills){
   const q=grams(text||question)
   const topics=[
     ['about|à propos|sobre mí|who|qui|quien|abdoullah|bio|fin saken|city|ville|agadir|chkon|شكون|hello|bonjour|salam|سلام',t.bio],
-    ['education|formation|formación|studies|school|youcode|etudes|estudios|bac|9raya|9ra|قرا',l[1]+' (2026) · YouCode UM6P · '+t.study+' · '+t.since],
+    ['education|formation|formación|studies|school|youcode|etudes|estudios|bac|9raya|9ra|قرا','YouCode UM6P · '+t.study+' · '+t.since],
     ['skills|competences|technologies|stack|languages|habilidades|مهارات|'+skills.filter(s=>s!=='GitHub').join('|'),skills.join(' · ')],
     ['projects|projets|proyectos|portfolio|projet|مشاريع',projects.map(p=>p[0]).join(' · ')],
     ['contact|phone|mail|email|telephone|numero|tel|gmail|هاتف',email+' · +212 716 128 773'],
@@ -138,22 +138,44 @@ export function answer(question,t,l,skills){
   }
   return result
 }
-export function Assistant({t,l,skills}){
-  const modal=useRef(),input=useRef()
-  const [reply,set]=useState('')
+const questions={
+  en:['Who is Abdoullah?', 'Where does he study?', 'What technologies does he use?', 'What has he built?', 'How can I contact him?', 'Where is his GitHub?', name=>'What does '+name+' do?'],
+  fr:['Qui est Abdoullah ?', 'Où étudie-t-il ?', 'Quelles technologies utilise-t-il ?', 'Quels projets a-t-il réalisés ?', 'Comment le contacter ?', 'Quel est son GitHub ?', name=>'À quoi sert '+name+' ?'],
+  es:['¿Quién es Abdoullah?', '¿Dónde estudia?', '¿Qué tecnologías usa?', '¿Qué proyectos ha creado?', '¿Cómo puedo contactarlo?', '¿Cuál es su GitHub?', name=>'¿Qué hace '+name+'?']
+}
+export function Assistant({t,l,lang,skills}){
+  const [open,toggle]=useState(false)
+  const [reply,setReply]=useState('')
+  const trigger=useRef(null)
+  const list=useRef(null)
+  const q=questions[lang]
+  const prompts=[...q.slice(0,6),...projects.map(([name])=>q[6](name))]
+  const topics=['about','education','skills','projects','contact','github',...projects.map(([name])=>name)]
+  function close(){
+    toggle(false)
+    setReply('')
+    trigger.current.focus({preventScroll:true})
+  }
   function ask(value){
     if(!value.trim())return
-    set(answer(value,t,l,skills))
-    input.current.value=''
-    input.current.focus()
+    const index=prompts.indexOf(value)
+    setReply(answer(topics[index]||value,t,l,skills))
+    list.current.scrollTop=0
   }
-  return <>
-    <button className="chat" aria-label={l[5]} onClick={()=>{modal.current.showModal();input.current.focus()}}><MessageCircle/></button>
-    <dialog ref={modal} className="extra" aria-label={l[5]}>
-      <strong>{l[5]}<button aria-label={t.close} onClick={()=>modal.current.close()}><X/></button></strong>
-      <p aria-live="polite">{reply||l[6]}</p>
-      <div className="commands">{t.nav.slice(1).map(s=><button key={s} onClick={()=>ask(s)}>{s}</button>)}</div>
-      <form onSubmit={e=>{e.preventDefault();ask(input.current.value)}}><input ref={input} aria-label={l[5]} placeholder={l[5]} maxLength={240}/><button aria-label="Enter"><Send size={18}/></button></form>
-    </dialog>
-  </>
+  return <div onKeyDown={e=>{if(open&&e.key==='Escape')close()}}>
+    <button ref={trigger} className="chat" aria-expanded={open} aria-label={open?t.close:l[5]} onClick={()=>open?close():toggle(true)}>
+      {open?<X/>:<MessageCircle/>}
+    </button>
+    {open&&<div className="chat-panel" role="region" aria-label={l[5]}>
+      <strong>{l[5]}<button aria-label={t.close} onClick={close}><X size={18}/></button></strong>
+      <div ref={list} className="chat-list">
+        <p role="status">{reply}</p>
+        {prompts.map(prompt=><button key={prompt} onClick={()=>ask(prompt)}>{prompt}</button>)}
+      </div>
+      <form onSubmit={e=>{e.preventDefault();ask(e.currentTarget.elements.question.value);e.currentTarget.reset()}}>
+        <input name="question" aria-label={l[5]} placeholder={l[5]} maxLength={240} required/>
+        <button aria-label={t.compose}><Send size={18}/></button>
+      </form>
+    </div>}
+  </div>
 }

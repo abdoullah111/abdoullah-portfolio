@@ -299,7 +299,7 @@ function App(){
     </main>
     <footer className="wrap">© {new Date().getFullYear()} Abdoullah Bahny<Visits l={l}/><a href="#home" aria-label={t.nav[0]}><ArrowUp/></a></footer>
     <Game modal={game} t={t} l={l}/>
-    <Assistant key={lang} t={t} l={l} skills={skills.map(([name])=>name)}/>
+    <Assistant key={lang} lang={lang} t={t} l={l} skills={skills.map(([name])=>name)}/>
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
