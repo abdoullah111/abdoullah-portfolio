@@ -46,7 +46,7 @@ h1{font-size:clamp(68px,8.9vw,124px);line-height:.92;letter-spacing:-.07em;margi
 .portrait svg,.orbit{position:absolute;transition:transform .25s ease-out}
 .portrait-frame{position:absolute;inset:0;border-radius:50%;overflow:hidden;clip-path:circle(50%)}
 .portrait svg{width:100%;height:auto;top:0;left:0;transform-origin:50% 65%;transform:perspective(850px) translate(calc(var(--x,0)*3%),calc(var(--y,0)*1.5%)) rotateY(calc(var(--x,0)*13deg)) rotateX(calc(var(--y,0)*-9deg)) rotateZ(calc(var(--x,0)*4deg))}
-.orbit{width:94%;left:3%;top:11%;aspect-ratio:1;border-radius:50%;border:1px solid #ff28356b;background:transparent;transform:translate(calc(var(--x,0)*12px),calc(var(--y,0)*10px))}
+.orbit{width:94%;left:3%;top:11%;aspect-ratio:1;border-radius:50%;border:1px solid #ff28356b;box-shadow:0 0 100px #f008182b,inset 0 0 65px #fc00185c;background:radial-gradient(closest-side,#260306 43%,#360107 82%,#180103);transform:translate(calc(var(--x,0)*12px),calc(var(--y,0)*10px))}
 .orbit:after{content:'';position:absolute;inset:-6%;border:1px dashed #ff30354a;border-radius:50%;animation:spin 100s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 section.wrap,footer{border-top:1px solid var(--line)}
@@ -273,6 +273,7 @@ dialog input{font-family:monospace;min-width:0}
   & :is(.actions a:last-child:hover,article .cover strong,article a:hover,dialog strong,dialog form){color:var(--red)}
   & nav.open a:is(:hover,:focus-visible){background:var(--glow)}
   & .cover{background:radial-gradient(circle at 95% 0,var(--tint),transparent 72%),var(--panel)}
+  & .orbit{background:radial-gradient(var(--panel),var(--tint));box-shadow:0 0 85px var(--glow)}
   & .orbit::after{border-color:color-mix(in srgb,var(--red) 28%,transparent)}
   & :is(.orbit,.orbit:after,.system){border-color:color-mix(in srgb,var(--red) 45%,transparent)}
   & .system{background:radial-gradient(var(--glow),transparent 66%)}
