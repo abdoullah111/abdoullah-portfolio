@@ -187,16 +187,15 @@ function App(){
           <div className="portrait"><div className="orbit"><div className="portrait-frame">
             <svg viewBox="230 -30 990 1024" role="img" aria-label="Abdoullah Bahny">
               <defs>
-                <radialGradient id="hairFade">
-                  <stop offset="70%" stopColor="white"/>
-                  <stop offset="100%" stopColor="black"/>
-                </radialGradient>
-                <mask id="portraitMask" maskUnits="userSpaceOnUse" x="230" y="0" width="990" height="1024">
-                  <ellipse cx="725" cy="256" rx="305" ry="283" fill="url(#hairFade)"/>
-                  <path fill="white" d="M291 1024 Q290 988 296 958 Q284 932 291 902 L305 802 Q315 755 354 735 Q409 692 536 613 L581 549 L609 525 Q620 514 601 430 L577 380 L865 380 L871 430 Q862 484 828 519 L814 585 L851 650 Q909 689 985 725 Q1025 736 1040 820 L1078 1024Z"/>
-                </mask>
+                <filter id="portraitAlpha" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
+                  {/* Fade only near-black pixels, keeping the original curls and shoulders. */}
+                  <feColorMatrix values="1 0 0 0 0
+                                         0 1 0 0 0
+                                         0 0 1 0 0
+                                         8 12 6 0 -0.25"/>
+                </filter>
               </defs>
-              <image href="./portrait.png" width="1536" height="1024" mask="url(#portraitMask)"/>
+              <image href="./portrait.png" width="1536" height="1024" filter="url(#portraitAlpha)"/>
             </svg>
           </div></div></div>
         </div>

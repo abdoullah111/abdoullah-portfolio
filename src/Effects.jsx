@@ -26,7 +26,8 @@ export function Controls({ids,t,play}){
   const modal=useRef(null)
   const modes=['dark','hack','ocean']
   const [mode,setMode]=useState(()=>localStorage.theme==='light'?'hack':modes.includes(localStorage.theme)?localStorage.theme:'dark')
-  const [hack,setHack]=useState(false)
+  const [terminalHack,setHack]=useState(false)
+  const hack=terminalHack||mode==='hack'
   const next=(modes.indexOf(mode)+1)%modes.length
   const Icon=[Moon,Code2,Waves][next]
   const [log,setLog]=useState([])
@@ -39,13 +40,13 @@ export function Controls({ids,t,play}){
   }
   useEffect(()=>{
     document.documentElement.dataset.theme=hack?'hack':mode
-    if(!hack)return
+    if(!terminalHack)return
     const escape=e=>{
       if(e.key==='Escape'&&!document.querySelector('dialog[open],nav.open'))setHack(false)
     }
     window.addEventListener('keydown',escape)
     return ()=>window.removeEventListener('keydown',escape)
-  },[mode,hack])
+  },[mode,hack,terminalHack])
   function theme(e){
     const root=document.documentElement
     root.style.setProperty('--origin',e.clientX+'px '+e.clientY+'px')
@@ -66,7 +67,10 @@ export function Controls({ids,t,play}){
     if(!cmd)return
     if(cmd==='hack'){
       modal.current.close()
-      setHack(!hack)
+      if(mode==='hack'){
+        localStorage.theme='dark'
+        setMode('dark')
+      }else setHack(!terminalHack)
       return
     }
     if(cmd==='clear')return setLog([])
@@ -82,10 +86,10 @@ export function Controls({ids,t,play}){
     setLog(prev=>[...prev.slice(-3),'$ '+cmd+'\n'+(cmd==='help'?help:'? → help')])
   }
   return <div className="tools">
-    {hack?<><button className="leave-hack" onClick={()=>setHack(false)} aria-label={t.close+' · Hack'} title={t.close+' · Hack'}><X/></button>
-      <div className="codefall" aria-hidden="true">{Array.from({length:26},(_,i)=>
+    {terminalHack?<button className="leave-hack" onClick={()=>setHack(false)} aria-label={t.close+' · Hack'} title={t.close+' · Hack'}><X/></button>:<button onClick={theme} aria-label={t.theme[next]} title={t.theme[next]}><Icon/></button>}
+    {hack&&<div className="codefall" aria-hidden="true">{Array.from({length:26},(_,i)=>
         <i key={i} style={{left:i*4+'%',animationDelay:-(i*3.7%9)+'s',animationDuration:(7+i%6)+'s'}}>{(i*137+2026).toString(2)} AB {i.toString(16)}</i>
-      )}</div></>:<button onClick={theme} aria-label={t.theme[next]} title={t.theme[next]}><Icon/></button>}
+      )}</div>}
     <button onClick={openTerminal} aria-label="Terminal"><Terminal/></button>
     <dialog ref={modal} aria-label="Terminal">
       <strong>AB ~/portfolio <button aria-label={t.close} onClick={()=>modal.current.close()}><X/></button></strong>
